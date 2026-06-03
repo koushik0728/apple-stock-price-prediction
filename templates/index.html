@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apple Stock Price Prediction</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SECTION 1 -->
+
+        <section class="hero-section">
+
+            <h1>Apple Stock Price Prediction</h1>
+
+            <div class="prediction-box">
+
+                <h2>Predict Tomorrow Stock Price</h2>
+
+                <button id="predictBtn">
+                    Predict
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2 -->
+
+        <section id="predictionSection">
+
+            <div class="result-card">
+
+                <h2>Current Stock Price</h2>
+
+                <h1>${{ current_price }}</h1>
+
+            </div>
+
+            <div class="result-card">
+
+                <h2>Predicted Tomorrow Price</h2>
+
+                <h1>${{ predicted_tomorrow }}</h1>
+
+                <h3>{{ direction }}</h3>
+
+            </div>
+
+            <div class="graph-container">
+
+                <h2>Actual vs Predicted Graph</h2>
+
+                <img src="{{ url_for('static', filename='graph.png') }}"
+                    alt="Stock Prediction Graph">
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3 -->
+
+        <section class="table-section">
+
+            <h2>Recent Stock Data</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Actual Price</th>
+
+                        <th>Predicted Price</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for i in range(dates|length-1, dates|length-31, -1) %}
+
+                    <tr>
+
+                        <td>{{ dates[i] }}</td>
+
+                        <td>{{ "%.2f"|format(actual_prices[i]) }}</td>
+
+                        <td>{{ "%.2f"|format(predicted_prices[i]) }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
